@@ -1,0 +1,21 @@
+name: Make sure we have less than 2k loc
+on: [push, pull_request]
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count lines of code
+        run: |
+          lines_of_code_limit=2000
+
+          # Measures the lines of code present in Kotlin and Rust files
+          # Does not count blank lines or // comments
+          lines=$(git ls-files '*.kt' '*.rs' | xargs cat | awk 'NF > 0 && substr($1, 1, 2) != "//"' | wc -l)
+
+          echo "$lines of $lines_of_code_limit lines of code used"
+
+          if [ $lines -ge $lines_of_code_limit ]; then
+            exit 1
+          fi
