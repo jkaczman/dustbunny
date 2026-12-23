@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build_android:
     runs-on: ubuntu-latest
@@ -18,22 +21,15 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Emit runner name
-      run: echo "Runner ${{ matrix.instance }}"
-
     # TODO: pin commit hash
-    - name: set up JDK 11
+    - name: set up JDK 25
       uses: actions/setup-java@v4
       with:
-        java-version: '11'
+        java-version: '25'
         distribution: 'temurin'
-        cache: gradle
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-
-    - name: Build with Gradle
-      run: ./gradlew build
+    - name: Release build via Gradle
+      run: ./gradlew assembleRelease
 
     - run: sha256sum ./app/build/outputs/apk/release/app-release-unsigned.apk > sha256.txt
 
