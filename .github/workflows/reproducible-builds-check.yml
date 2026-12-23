@@ -57,4 +57,5 @@ jobs:
     needs: build_android
     steps:
       - uses: actions/download-artifact@v4
+      - run: cat hash-*/sha256.txt
       - run: diff hash-1/sha256.txt hash-2/sha256.txt
