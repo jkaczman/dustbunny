@@ -65,7 +65,7 @@ Issues and pull requests are welcome. Since every line here is written and revie
 
 ## Contact
 
-TODO
+Please contact dustbunnyapp@proton.me with any questions.
 
 ## Disclaimers
 
