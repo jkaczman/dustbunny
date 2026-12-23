@@ -2,7 +2,9 @@
 # android build steps taken from <https://github.com/actions/starter-workflows/blob/main/ci/android.yml>
 
 name: Ensure that Reproducible Builds aren't broken
-on: [push, pull_request]
+push:
+  branches: [main]
+pull_request:
 
 jobs:
   build_android:
