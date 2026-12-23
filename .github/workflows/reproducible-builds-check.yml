@@ -1,0 +1,60 @@
+# Check to make sure that the app is reproducible on two different runners with the same environment.
+# android build steps taken from <https://github.com/actions/starter-workflows/blob/main/ci/android.yml>
+
+name: Ensure that Reproducible Builds aren't broken
+on: [push, pull_request]
+
+jobs:
+  build_android:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Run two identical runners in parallel
+        instance: [1, 2]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Emit runner name
+      run: echo "Runner ${{ matrix.instance }}"
+
+    # TODO: pin commit hash
+    - name: set up JDK 11
+      uses: actions/setup-java@v4
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    - name: Build with Gradle
+      run: ./gradlew build
+
+    - run: sha256sum ./app/build/outputs/apk/release/app-release-unsigned.apk > sha256.txt
+
+    # Upload under the instance ID in the matrix to differentiate the files,
+    # so that we can separately download them after the matrix concludes.
+    - uses: actions/upload-artifact@v4
+      with:
+        name: hash-${{ matrix.instance }}
+        path: sha256.txt
+
+  # After building both, download runner 1 and runner 2 hashes, and then diff the hashes to ensure that they match.
+  #
+  # If they do, this means that the app is reproducible (in principle); however, if someone else attempts to check
+  # in an environment that is not as identical as this controlled test, there can still be variance.
+  # To alleviate that issue, ideally a docker container could be provided to be able to check this in any environment.
+  #
+  # If they don't, that likely means that we changed something (e.g., adding a new dependency which has
+  # some form of nondeterminism), which needs further investigation and tweaks before a release to make the app reproducible again.
+  #
+  # This will also be double-checked by F-Droid's build server when building their own version of the app to compare against ours to
+  # ensure reproducible builds.
+  compare_hashes:
+    runs-on: ubuntu-latest
+    needs: build_android
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: diff hash-1/sha256.txt hash-2/sha256.txt
