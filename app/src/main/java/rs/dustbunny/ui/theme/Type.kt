@@ -2,33 +2,14 @@ package rs.dustbunny.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import rs.dustbunny.R
 
-// Set of Material typography styles to start with
+val Excalifont = FontFamily(Font(R.font.excalifont))
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displaySmall = TextStyle(fontFamily = Excalifont, fontSize = 44.sp, lineHeight = 55.sp),
+    titleMedium = TextStyle(fontFamily = Excalifont, fontSize = 24.sp, lineHeight = 30.sp),
+    labelLarge = TextStyle(fontFamily = Excalifont, fontSize = 26.sp, lineHeight = 32.5.sp),
 )
