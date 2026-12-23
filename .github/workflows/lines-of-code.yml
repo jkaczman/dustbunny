@@ -1,5 +1,11 @@
 name: Make sure we have less than 2k loc
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   count:
