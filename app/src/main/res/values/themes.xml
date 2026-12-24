@@ -1,5 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Dustbunny" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Dustbunny" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Text">
+        <item name="android:fontFamily">@font/excalifont</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.Display">
+        <item name="android:textSize">44sp</item>
+        <item name="android:lineHeight">55sp</item>
+    </style>
+
+    <style name="Text.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="android:lineHeight">30sp</item>
+    </style>
+
+    <style name="RoleButton" parent="Text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">68dp</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="RoleButton.Filled">
+        <item name="android:background">@drawable/button_filled</item>
+        <item name="android:textColor">@color/paper</item>
+    </style>
+
+    <style name="RoleButton.Outlined">
+        <item name="android:background">@drawable/button_outlined</item>
+    </style>
 </resources>
