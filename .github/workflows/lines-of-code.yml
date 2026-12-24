@@ -16,9 +16,9 @@ jobs:
         run: |
           lines_of_code_limit=2000
 
-          # Measures the lines of code present in Kotlin and Rust files
+          # Measures the lines of code present in Java and Rust files
           # Does not count blank lines or // comments
-          lines=$(git ls-files '*.kt' '*.rs' | xargs cat | awk 'NF > 0 && substr($1, 1, 2) != "//"' | wc -l)
+          lines=$(git ls-files '*.java' '*.rs' | xargs cat | awk 'NF > 0 && substr($1, 1, 2) != "//"' | wc -l)
 
           echo "$lines of $lines_of_code_limit lines of code used"
 

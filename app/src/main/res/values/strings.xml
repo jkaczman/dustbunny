@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">dustbunny</string>
+    <string name="choose_subtitle">Let\'s get you set up!</string>
+    <string name="choose_camera">Assume camera role</string>
+    <string name="choose_viewer">Connect to camera</string>
 </resources>
